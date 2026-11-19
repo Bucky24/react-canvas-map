@@ -12,6 +12,7 @@ import { MoveType, ZoomType, MapType } from "./enums";
 import { MapProvider } from './MapContext';
 import useRealToCell from './useRealToCell';
 import useCellToReal from './useCellToReal';
+import { ButtonTypes } from '@bucky24/react-canvas/build/main';
 
 const propTypes = {
     width: PropTypes.number.isRequired,
@@ -189,7 +190,7 @@ class Map extends CanvasComponent {
             });
             this.props.setMouseDown(true);
             const cell = this.cellFromReal(x, y);
-            this.props.onPress(cell.x, cell.y, button, x, y);
+            this.props.onPress(cell.x, cell.y, button || ButtonTypes.LEFT, x, y);
         }
     }
 
@@ -197,7 +198,7 @@ class Map extends CanvasComponent {
         const moved = x !== this.state.smx || y !== this.state.smy;
         if (overMe && !moved) {
             const cell = this.cellFromReal(x, y);
-            this.props.onClick(cell.x, cell.y, button, x, y);
+            this.props.onClick(cell.x, cell.y, button || ButtonTypes.LEFT, x, y);
         }
         this.setState({
             smx: null,
@@ -206,7 +207,7 @@ class Map extends CanvasComponent {
         this.props.setMouseDown(false);
         if (overMe) {
             const cell = this.cellFromReal(x, y);
-            this.props.onRelease(cell.x, cell.y, button, x, y);
+            this.props.onRelease(cell.x, cell.y, button || ButtonTypes.LEFT, x, y);
         }
     }
 
