@@ -184,6 +184,8 @@ class Map extends CanvasComponent {
             this.setState({
                 smx: x,
                 smy: y,
+                mx: x,
+                my: y,
             });
             this.props.setMouseDown(true);
             const cell = this.cellFromReal(x, y);
